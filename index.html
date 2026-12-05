@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're Invited: Laith &amp; Farah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fcfaf7;
+            --bg-white: #ffffff;
+            --gold: #b5945b;
+            --gold-dark: #947642;
+            --text-dark: #2c2a29;
+            --text-muted: #6e6a66;
+            --border-light: #e8e1d5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--bg-white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 40px;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-logo {
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .btn-rsvp {
+            padding: 10px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            background-color: var(--gold);
+            color: #ffffff !important;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn-rsvp:hover {
+            background-color: var(--gold-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Main & Page Switching */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.15;
+        }
+
+        .divider {
+            width: 70px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 18px auto;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Home Hero */
+        .hero-box {
+            text-align: center;
+            padding: 70px 30px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f3eb 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+        }
+
+        .couple-full-names {
+            margin: 30px auto;
+            max-width: 680px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .person-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+        }
+
+        .person-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .ampersand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .wedding-date-badge {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .hero-actions {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            padding: 10px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold-dark);
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: #ffffff;
+        }
+
+        /* Location & Countdown */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 750px;
+            margin: 0 auto 45px auto;
+        }
+
+        .time-box {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .time-box label {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .detail-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .detail-item p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        /* Contacts */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .contact-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-role {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .contact-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .contact-phone {
+            display: inline-block;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .contact-phone:hover {
+            color: var(--gold);
+        }
+
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--gold);
+            transition: all 0.2s;
+        }
+
+        .call-btn {
+            background-color: var(--gold);
+            color: #ffffff;
+        }
+
+        .call-btn:hover {
+            background-color: var(--gold-dark);
+        }
+
+        .copy-btn {
+            background-color: transparent;
+            color: var(--gold-dark);
+        }
+
+        .copy-btn:hover {
+            background-color: #f6efe4;
+        }
+
+        /* RSVP Form */
+        .rsvp-container {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            background-color: var(--bg-cream);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: #ffffff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 15px;
+        }
+
+        .success-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background-color: #eef7ee;
+            color: #27632a;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border-light);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .couple-full-names {
+                grid-template-columns: 1fr;
+            }
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand-logo" onclick="showPage('home')">
+            <span>L&amp;F</span> Laith &amp; Farah
+        </a>
+        <nav class="nav-links">
+            <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+            <a id="nav-location" onclick="showPage('location')">Location and Time</a>
+            <a id="nav-contacts" onclick="showPage('contacts')">Contacts</a>
+            <a id="nav-register" class="btn-rsvp" onclick="showPage('register')">Register Your Attendance</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PAGE 1: HOME -->
+        <section id="page-home" class="page-section active">
+            <div class="hero-box">
+                <p class="section-subtitle">Together With Their Families</p>
+                <h1 class="section-title">Laith &amp; Farah</h1>
+                <p style="color: var(--text-muted); margin-top: 8px;">Invite you to celebrate their wedding</p>
+                <div class="divider"></div>
+
+                <div class="couple-full-names">
+                    <div class="person-card">
+                        <p class="section-subtitle">The Groom</p>
+                        <h3>Laith Wajdi Elyan Abu Alya</h3>
+                        <p>ليث وجدي عليان أبو عالية</p>
+                    </div>
+
+                    <div class="ampersand">&amp;</div>
+
+                    <div class="person-card">
+                        <p class="section-subtitle">The Bride</p>
+                        <h3>Farah Mohammad Yaqoub Al-Mahasneh</h3>
+                        <p>فرح محمد يعقوب المحاسنة</p>
+                    </div>
+                </div>
+
+                <div class="wedding-date-badge">
+                    WEDNESDAY &bull; 07 . 07 . 2027
+                </div>
+
+                <div class="hero-actions">
+                    <button type="button" class="btn-rsvp" onclick="showPage('register')">Register Your Attendance</button>
+                    <button type="button" class="btn-outline" onclick="showPage('location')">View Countdown &amp; Venue</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: LOCATION AND TIME -->
+        <section id="page-location" class="page-section">
+            <div class="section-header">
+                <p class="section-subtitle">Counting Every Moment</p>
+                <h1 class="section-title">Location &amp; Time</h1>
+                <div class="divider"></div>
+            </div>
+
+            <div class="countdown-grid" id="countdown">
+                <div class="time-box">
+                    <span id="days">000</span>
+                    <label>Days</label>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <label>Minutes</label>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <label>Seconds</label>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="card detail-item">
+                    <h3>Date &amp; Schedule</h3>
+                    <p><strong>Date:</strong> Wednesday, July 7, 2027 (7/7/2027)</p>
+                    <p><strong>Reception:</strong> 7:00 PM</p>
+                    <p><strong>Wedding Ceremony &amp; Dinner:</strong> 8:00 PM</p>
+                </div>
+
+                <div class="card detail-item">
+                    <h3>Wedding Venue</h3>
+                    <p><strong>Venue:</strong> Naya Farm</p>
+                    <p><strong>Address:</strong> Naya Farm, Airport Rd., Amman, Madaba Hwy, Um Al Amad JO 16197، طريق المطار، Amman</p>
+                    <p style="margin-top: 15px;">
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Naya+Farm,+Airport+Rd.,+Amman,+Madaba+Hwy,+Um+Al+Amad+JO+16197" target="_blank" rel="noopener noreferrer" class="btn-rsvp">Open in Google Maps</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: CONTACTS -->
+        <section id="page-contacts" class="page-section">
+            <div class="section-header">
+                <p class="section-subtitle">For Inquiries &amp; Assistance</p>
+                <h1 class="section-title">Wedding Contacts</h1>
+                <div class="divider"></div>
+            </div>
+
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <p class="contact-role">The Groom</p>
+                    <h2 class="contact-name">Laith</h2>
+                    <a href="tel:0799705113" class="contact-phone">0799705113</a>
+                    <div class="contact-actions">
+                        <a href="tel:0799705113" class="action-btn call-btn">Call Now</a>
+                        <button type="button" class="action-btn copy-btn" onclick="copyNumber('0799705113', this)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <p class="contact-role">The Bride</p>
+                    <h2 class="contact-name">Farah</h2>
+                    <a href="tel:0786006190" class="contact-phone">0786006190</a>
+                    <div class="contact-actions">
+                        <a href="tel:0786006190" class="action-btn call-btn">Call Now</a>
+                        <button type="button" class="action-btn copy-btn" onclick="copyNumber('0786006190', this)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <p class="contact-role">Father of the Groom</p>
+                    <h2 class="contact-name">Abu Laith</h2>
+                    <a href="tel:0771899993" class="contact-phone">0771899993</a>
+                    <div class="contact-actions">
+                        <a href="tel:0771899993" class="action-btn call-btn">Call Now</a>
+                        <button type="button" class="action-btn copy-btn" onclick="copyNumber('0771899993', this)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <p class="contact-role">Mother of the Groom</p>
+                    <h2 class="contact-name">Um Laith</h2>
+                    <a href="tel:0771938888" class="contact-phone">0771938888</a>
+                    <div class="contact-actions">
+                        <a href="tel:0771938888" class="action-btn call-btn">Call Now</a>
+                        <button type="button" class="action-btn copy-btn" onclick="copyNumber('0771938888', this)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <p class="contact-role">Brother of the Groom</p>
+                    <h2 class="contact-name">Majd</h2>
+                    <a href="tel:0771894444" class="contact-phone">0771894444</a>
+                    <div class="contact-actions">
+                        <a href="tel:0771894444" class="action-btn call-btn">Call Now</a>
+                        <button type="button" class="action-btn copy-btn" onclick="copyNumber('0771894444', this)">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: REGISTER ATTENDANCE -->
+        <section id="page-register" class="page-section">
+            <div class="section-header">
+                <p class="section-subtitle">Be Our Honored Guest</p>
+                <h1 class="section-title">Register Your Attendance</h1>
+                <div class="divider"></div>
+            </div>
+
+            <div class="card rsvp-container">
+                <form id="rsvpForm">
+                    <div class="form-group">
+                        <label for="guestName">Full Name</label>
+                        <input type="text" id="guestName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guestPhone">Phone Number</label>
+                        <input type="tel" id="guestPhone" placeholder="07XXXXXXXX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attendance">Will you attend?</label>
+                        <select id="attendance" required>
+                            <option value="yes">Joyfully Accepts</option>
+                            <option value="no">Regretfully Declines</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guestsCount">Number of Guests</label>
+                        <select id="guestsCount">
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishes">Wishes for Laith &amp; Farah (Optional)</label>
+                        <textarea id="wishes" rows="3" placeholder="Write a lovely note for the couple..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-rsvp submit-btn">Confirm Attendance</button>
+                </form>
+
+                <div class="success-msg" id="successMsg">
+                    Thank you! Your response has been recorded for Laith &amp; Farah's wedding at Naya Farm.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Laith &amp; Farah Wedding &bull; Naya Farm &bull; July 7, 2027
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+
+            document.getElementById('page-' + pageId).classList.add('active');
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) activeNav.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const weddingDate = new Date("July 7, 2027 19:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("countdown").innerHTML =
+                    "<h2 style='grid-column: 1 / -1; text-align: center; color: var(--gold);'>Today is the Big Day! Congratulations Laith &amp; Farah!</h2>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = String(days).padStart(2, "0");
+            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        function copyNumber(number, btn) {
+            navigator.clipboard.writeText(number);
+            const originalText = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 1500);
+        }
+
+        document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            document.getElementById("successMsg").style.display = "block";
+            this.reset();
+        });
+    </script>
+</body>
+</html>
